@@ -1,0 +1,761 @@
+/* ===== GOOGLE FONTS ===== */
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Nunito:wght@400;600;700&display=swap');
+/* ===== RESET & BASE ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ===== BODY ===== */
+/* GANTI bagian body lo dengan ini */
+body {
+  font-family: 'Nunito', 'Arial', sans-serif;
+  background: linear-gradient(135deg, #ee749d, #eb7187, #ef5c8a, #ef758f, #efccd5);
+  background-size: 300% 300%;
+  animation: bgShift 20s ease infinite;
+  overflow: hidden;
+  font-size: 15px;
+}
+
+/* orb cahaya halus */
+body::before {
+  content: "";
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,200,220,0.4) 0%, transparent 70%);
+  top: -150px;
+  left: -100px;
+  animation: orbDrift 16s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,182,193,0.3) 0%, transparent 70%);
+  bottom: -100px;
+  right: -80px;
+  animation: orbDrift2 13s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== PAGE ===== */
+.page {
+  display: none;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.page.active {
+  display: flex;
+  animation: pageFade 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ===== CARD ===== */
+.card {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  padding: 22px 24px;
+  border-radius: 20px;
+  width: 305px;
+  box-shadow:
+    0 8px 32px rgba(255, 100, 150, 0.1),
+    0 2px 8px rgba(255, 150, 180, 0.08);
+  animation: cardShow 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 16px 40px rgba(255, 100, 150, 0.15),
+    0 4px 12px rgba(255, 150, 180, 0.1);
+}
+
+/* ===== LETTERCARD ===== */
+.letterCard {
+  width: 78%;
+  max-width: 640px;
+  height: 72vh;
+  overflow-y: auto;
+  text-align: left;
+  padding: 32px 38px;
+  line-height: 1.8;
+  font-size: 16px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1.5px solid rgba(255, 182, 205, 0.6);
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(255, 100, 150, 0.1);
+  animation: openLetter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  scroll-behavior: smooth;
+  position: relative;
+}
+
+.letterCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(255,240,245,0.6) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.letterCard::after {
+  content: "🌸";
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  font-size: 18px;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* ===== SCRAPBOOK ===== */
+.scrapbook {
+  background: rgba(255, 252, 254, 0.88) !important;
+  border: 2px dashed rgba(255, 182, 205, 0.7) !important;
+  transform: rotate(-0.8deg);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* ===== ENDING CARD ===== */
+.endingCard {
+  animation: cardShow 0.7s ease, endPulse 5s 0.7s ease-in-out infinite;
+  overflow-y: auto;
+  max-height: 90vh;
+}
+
+/* ===== TYPOGRAPHY ===== */
+/* ===== TYPOGRAPHY (Ganti bagian ini) ===== */
+h1 {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: #d63384;
+  animation: titleGlow 3s ease-in-out infinite alternate;
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+h2 {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #e05c8a;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+p {
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 600; /* Dibuat sedikit tebal agar lebih kontras di layar */
+  line-height: 1.7;
+  color: #4a2c3d; /* Warna teks digelapkan biar makin kontras */
+  margin-bottom: 7px;
+}
+
+#fadeName {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  margin-top: 18px;
+  font-size: 22px;
+  color: #d63384;
+  animation: fadeNameAnim 2.5s ease-in-out infinite;
+}
+
+/* ===== BUTTON ===== */
+/* GANTI bagian button lo dengan ini */
+button {
+  position: relative;
+  overflow: hidden;
+  padding: 10px 20px;
+  border: 1.5px solid #e04d7a; /* Tambahan border agar lebih kontras */
+  border-radius: 12px;
+  background: linear-gradient(135deg, #e20c4c, #db0e49, #b91244); /* Dibikin sedikit lebih pekat */
+  background-size: 200% auto;
+  color: white;
+  cursor: pointer;
+  margin-top: 9px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  font-family: 'Lato', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  min-width: 150px;
+  letter-spacing: 0.3px;
+  box-shadow: 0 4px 12px rgba(214, 51, 132, 0.2); /* Shadow bawaan biar timbul */
+}
+
+button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.25);
+  transform: skewX(-25deg);
+  transition: 0.5s;
+}
+
+button:hover::before { left: 120%; }
+
+button:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 8px 22px rgba(255, 100, 150, 0.35);
+  background-position: right center;
+}
+
+button:active { transform: scale(0.97); }
+
+/* GANTI bagian button:disabled lo dengan ini */
+button:disabled {
+  opacity: 1; /* Dibikin solid 1, jangan transparan biar ga samar */
+  cursor: not-allowed;
+  transform: none;
+  /* Diubah jadi abu-abu gelap keperakan biar kelihatan jelas kalau itu tombol aktif yang terkunci */
+  background: linear-gradient(135deg, #8a95a5, #6c757d); 
+  color: #ffffff;
+  border: 1.5px solid #495057;
+  box-shadow: none;
+}
+
+button:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* ===== CHOICE (yes/no) ===== */
+.choice {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+  position: relative;
+  min-height: 60px;
+}
+
+.choice button { margin-top: 0; min-width: 110px; }
+
+/* ===== MENU BUTTONS ===== */
+#menuPage .card { width: 315px; }
+
+#menuPage button {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+  font-size: 14px;
+  padding: 11px 16px;
+  min-width: unset;
+  text-align: left;
+  border-radius: 11px;
+}
+
+/* ===== PROGRESS BAR ===== */
+.bar {
+  width: 100%;
+  height: 10px;
+  background: rgba(255, 182, 205, 0.25);
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+#fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ff6b9d, #ffb3cc, #ff6b9d);
+  background-size: 200% auto;
+  animation: shimmer 2s linear infinite;
+  border-radius: 20px;
+  transition: width 0.2s;
+}
+
+/* ===== STORY ===== */
+.story {
+  margin-top: 12px;
+  text-align: left;
+  line-height: 1.8;
+  font-size: 14px;
+  color: #6b4c5e;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 12px;
+  border-left: 3px solid rgba(255, 150, 180, 0.6);
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+/* ===== TYPING TEXT ===== */
+/* ===== TYPING TEXT (Ganti bagian ini) ===== */
+#typingText {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 600;
+  white-space: pre-wrap;
+  color: #181717; /* Lebih gelap agar sangat terbaca */
+  font-size: 15px;
+  line-height: 1.8;
+  letter-spacing: 0.1px;
+}
+
+#finishBtn {
+  display: block;
+  margin: 22px auto 0;
+}
+
+/* ===== PAPER ===== */
+.paper {
+  width: 275px;
+  height: 385px;
+  margin: 14px auto;
+  background-image: url("assets/images/letter-paper.png.jpg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.quote {
+  width: 72%;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #c45f93;
+  text-align: center;
+  white-space: pre-line;
+}
+
+/* ===== VIDEO (song page) ===== */
+#songPage .card {
+  width: 500px;
+  max-width: 96vw;
+}
+
+.video-container {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 12px auto;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(255, 100, 150, 0.18);
+  transition: 0.35s;
+}
+
+.video-container:hover {
+  transform: scale(1.02);
+  box-shadow: 0 14px 38px rgba(255, 100, 150, 0.28);
+}
+
+.video-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/* ===== SONG TEXT ===== */
+.song-text {
+  margin-top: 10px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: #cc77a2;
+}
+
+/* ===== SAKURA ===== */
+.sakura-container {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.sakura {
+  position: absolute;
+  top: -10%;
+  animation: fall linear infinite;
+  opacity: 0.7;
+}
+
+.sakura:nth-child(1) { left: 5%;  animation-duration: 7s;   animation-delay: 0s;   font-size: 14px; }
+.sakura:nth-child(2) { left: 15%; animation-duration: 9s;   animation-delay: 1.4s; font-size: 17px; }
+.sakura:nth-child(3) { left: 27%; animation-duration: 8s;   animation-delay: 2.8s; font-size: 13px; }
+.sakura:nth-child(4) { left: 38%; animation-duration: 10s;  animation-delay: 0.6s; font-size: 16px; }
+.sakura:nth-child(5) { left: 50%; animation-duration: 7.5s; animation-delay: 3.5s; font-size: 15px; }
+.sakura:nth-child(6) { left: 63%; animation-duration: 9.5s; animation-delay: 1.9s; font-size: 18px; }
+.sakura:nth-child(7) { left: 76%; animation-duration: 8.5s; animation-delay: 4.2s; font-size: 12px; }
+.sakura:nth-child(8) { left: 90%; animation-duration: 10s;  animation-delay: 2.1s; font-size: 15px; }
+
+/* ===== HEARTS ===== */
+#heartContainer {
+  position: fixed;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 999;
+}
+
+.heart {
+  position: absolute;
+  bottom: -30px;
+  animation: flyHeart 6s linear forwards;
+  pointer-events: none;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #f38bae, #ee769c);
+  border-radius: 20px;
+}
+::-webkit-scrollbar-track { background: rgba(255, 220, 230, 0.2); }
+
+/* ===== ANIMATIONS ===== */
+@keyframes bgShift {
+  0%   { background-position: 0% 50%; }
+  33%  { background-position: 100% 0%; }
+  66%  { background-position: 50% 100%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes orbDrift {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(120px, 80px); }
+}
+
+@keyframes orbDrift2 {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(-90px, -60px); }
+}
+
+@keyframes pageFade {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes cardShow {
+  0%   { opacity: 0; transform: translateY(28px) scale(0.93); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes titleGlow {
+  from { text-shadow: 0 0 8px rgba(214, 51, 132, 0.2); color: #d63384; }
+  to   { text-shadow: 0 0 20px rgba(214, 51, 132, 0.35); color: #e8558a; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+@keyframes fall {
+  0%   { transform: translateY(-10vh) rotate(0deg) translateX(0px); opacity: 0; }
+  8%   { opacity: 0.7; }
+  45%  { transform: translateY(52vh) rotate(160deg) translateX(18px); }
+  100% { transform: translateY(112vh) rotate(340deg) translateX(-12px); opacity: 0; }
+}
+
+@keyframes flyHeart {
+  0%   { opacity: 0; transform: translateY(0) scale(0.5); }
+  15%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-110vh) translateX(40px) rotate(20deg) scale(1.4); }
+}
+
+@keyframes openLetter {
+  from { opacity: 0; transform: scale(0.93) translateY(20px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes endPulse {
+  0%, 100% { box-shadow: 0 8px 32px rgba(255, 100, 150, 0.12); }
+  50%       { box-shadow: 0 8px 48px rgba(255, 100, 150, 0.28); }
+}
+
+@keyframes fadeNameAnim {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.97); }
+}
+
+
+/* ===== GIFT PAGE ===== */
+.gift-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.gift-hint {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 16px;
+  color: rgba(255,255,255,0.9);
+  text-shadow: 0 1px 8px rgba(200,80,120,0.3);
+  animation: hintPulse 1.8s ease-in-out infinite;
+  letter-spacing: 0.3px;
+}
+
+/* ===== KOTAK KADO (GANTI SEMUA BAGIAN INI) ===== */
+.gift-box {
+  width: 140px;
+  height: 140px;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.2s;
+  filter: drop-shadow(0 10px 24px rgba(13, 27, 42, 0.5)); /* Shadow disesuaikan ke biru gelap */
+}
+
+.gift-box:hover {
+  transform: scale(1.06) rotate(-2deg);
+}
+
+/* TUTUP KADO (Biru Malam) */
+.gift-lid {
+  position: absolute;
+  top: -28px;
+  left: -8px;
+  width: 156px;
+  height: 46px;
+  background: linear-gradient(135deg, #2b3a55, #121b2d); /* Biru gelap malam */
+  border-radius: 8px 8px 4px 4px;
+  transition: transform 0.6s cubic-bezier(0.22,1,0.36,1), opacity 0.5s;
+  transform-origin: center top;
+  z-index: 2;
+}
+
+/* pita horizontal di tutup (Kuning) */
+.gift-ribbon-h {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 12px;
+  background: linear-gradient(90deg, #f9c74f, #ffe494); /* Kuning emas */
+  transform: translateY(-50%);
+  border-radius: 2px;
+}
+
+/* PITA BOW (Kuning) */
+.gift-bow {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.bow-left,
+.bow-right {
+  width: 28px;
+  height: 22px;
+  background: linear-gradient(135deg, #f9c74f, #fca311); /* Kuning emas gembung */
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+
+.bow-left  { transform: rotate(-30deg) translateX(4px); }
+.bow-right { transform: rotate(30deg)  translateX(-4px); }
+
+.bow-center {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #e6a100; /* Pusat pita kuning gelap */
+  border-radius: 50%;
+  z-index: 1;
+}
+
+/* BADAN KADO (Biru Malam agak cerah dikit dari tutup biar berdimensi) */
+.gift-body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 140px;
+  height: 110px;
+  background: linear-gradient(135deg, #1b263b, #0d1b2a); /* Biru malam */
+  border-radius: 4px 4px 10px 10px;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* pita vertikal di badan (Kuning) */
+.gift-ribbon-v {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 16px;
+  height: 100%;
+  background: linear-gradient(90deg, #fca311, #f9c74f); /* Kuning */
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+/* ===== ANIMASI BUKA KADO ===== */
+.gift-box.open .gift-lid {
+  transform: translateY(-60px) rotate(-15deg);
+  opacity: 0;
+}
+
+/* ===== PARTICLE BUNGA ===== */
+.flower-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  animation: flowerExplode ease-out forwards;
+}
+
+@keyframes flowerExplode {
+  0%   { transform: translate(-50%, -50%) scale(0.3); opacity: 1; }
+  60%  { opacity: 1; }
+  100% {
+    transform:
+      translate(calc(-50% + var(--dx)), calc(-50% + var(--dy)))
+      scale(1.2) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+@keyframes hintPulse {
+  0%, 100% { opacity: 0.8; transform: translateY(0); }
+  50%       { opacity: 1;   transform: translateY(-3px); }
+}
+
+/* ===== RESPONSIVE (mobile) ===== */
+@media (max-width: 768px) {
+  .card { width: 90%; padding: 18px; }
+  #menuPage .card { width: 90%; }
+  #songPage .card { width: 92%; }
+
+  .letterCard {
+    width: 92%;
+    height: 78vh;
+    font-size: 14px;
+    padding: 20px 18px;
+  }
+
+  #typingText { font-size: 14px; }
+  h1 { font-size: 22px; }
+  h2 { font-size: 16px; }
+  button { font-size: 13px; min-width: 120px; }
+  .choice { gap: 10px; }
+}
+/* Tambahkan ini di paling bawah style.css */
+@keyframes shakeNo {
+  0% { transform: translateX(0); }
+  20% { transform: translateX(-10px) rotate(-5deg); }
+  40% { transform: translateX(10px) rotate(5deg); }
+  60% { transform: translateX(-10px) rotate(-5deg); }
+  80% { transform: translateX(10px) rotate(5deg); }
+  100% { transform: translateX(0) rotate(0); }
+}
+
+.shake-animation {
+  animation: shakeNo 0.4s ease-in-out;
+}
+/* ===== PERBAIKAN SAKURA & TAMBAHAN ANIMASI JATUH ===== */
+
+/* Efek Sakura biar kelihatan jelas (dikasih glow putih tebal) */
+.sakura {
+  position: absolute;
+  top: -20px;
+  color: #ffb3cc;
+  font-size: 16px;
+  user-select: none;
+  pointer-events: none;
+  /* Glow putih di sekeliling emoji biar kontras dari background pekat */
+  filter: drop-shadow(0 0 5px #ffffff) drop-shadow(0 0 2px #ffffff);
+  animation: fall linear infinite;
+  z-index: 0;
+}
+
+/* Style untuk Bunga Tulip Jatuh */
+.tulip {
+  position: absolute;
+  top: -20px;
+  font-size: 18px;
+  user-select: none;
+  pointer-events: none;
+  /* Glow putih halus agar tulip terlihat tegas */
+  filter: drop-shadow(0 0 5px #ffffff);
+  animation: fall linear infinite;
+  z-index: 0;
+}
+
+/* Style untuk Bintang Jatuh Meluncur */
+.falling-star {
+  position: absolute;
+  top: -20px;
+  font-size: 14px;
+  user-select: none;
+  pointer-events: none;
+  /* Efek kilauan bintang malam */
+  filter: drop-shadow(0 0 8px #fffde6) drop-shadow(0 0 3px #fff066);
+  animation: starFall linear infinite;
+  z-index: 0;
+}
+
+/* Animasi jatuh standar untuk Sakura dan Tulip (berputar & melayang) */
+@keyframes fall {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh) translateX(100px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Animasi khusus Bintang Jatuh (meluncur lebih cepat diagonal) */
+@keyframes starFall {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.5);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(105vh) translateX(-150px) scale(1.1);
+    opacity: 0;
+  }
+}
